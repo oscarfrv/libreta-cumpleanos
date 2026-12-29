@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Esta caja está vacía</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#244A3D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Fraunces:opsz,wght@9..144,500&display=swap">
+  <!-- GitHub Pages muestra este archivo en cualquier dirección, por profunda que
+       sea. Los estilos van aquí mismo para no depender de rutas relativas. -->
+  <style>
+    :root { --base: #F7F1E5; --card: #FFFDFA; --kraft: #EDE2CF; --ink: #221F1B; --ink-2: #5A5146; --pine: #244A3D; --wax: #8D2E27; --brass: #AE8237; --line: #C1B097; }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 2rem 1.25rem;
+      color: var(--ink); font: 400 1.0625rem/1.6 'DM Sans', system-ui, sans-serif;
+      background-color: var(--base);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 27c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9Z' fill='%23244A3D' fill-opacity='.07'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(135deg, rgba(141, 46, 39, .05) 0 2px, transparent 2px 18px);
+    }
+    main {
+      width: min(100%, 44rem); display: grid; gap: 1.5rem 3rem; align-items: center;
+      padding: clamp(1.75rem, 5vw, 3.25rem); background: var(--card);
+      border: 1px solid #DCD0BC; border-top: 6px solid var(--pine); border-radius: 3px;
+      box-shadow: 0 3px 6px rgba(42, 31, 22, .08), 0 14px 28px -10px rgba(42, 31, 22, .14);
+    }
+    @media (min-width: 40rem) { main { grid-template-columns: 13rem 1fr; } }
+    svg { width: min(100%, 13rem); height: auto; color: var(--ink); }
+    h1 { font: 500 clamp(1.9rem, 6vw, 2.6rem)/1.1 'Fraunces', Georgia, serif; letter-spacing: -.015em; text-wrap: balance; }
+    p { margin: .9rem 0 1.6rem; color: var(--ink-2); }
+    a { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.4rem; border-radius: 3px; background: var(--pine); color: var(--card); font-weight: 600; text-decoration: none; transition: transform 140ms cubic-bezier(.22, 1, .36, 1); }
+    a:active { transform: scale(.985); }
+    a:focus-visible { outline: 3px solid var(--wax); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 220 200" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M40 92 110 118l70-26M40 92v62l70 28 70-28V92M110 118v64"/>
+      <path d="M40 92 16 72l68-22 26 22M180 92l24-20-68-22-26 22M40 92l70-20 70 20"/>
+      <path d="M58 118l22 9M58 128l14 6" stroke="#C1B097"/>
+      <path d="M110 58c-2-14 10-14 8-26" stroke="#8D2E27" stroke-dasharray="3 5"/>
+      <path d="M118 30c-14-14-24-4-14 2 4 2 9 0 14-2Zm0 0c14-14 24-4 14 2-4 2-9 0-14-2Z" stroke="#8D2E27"/>
+      <path d="M52 26c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8ZM182 22c.8 4 2 5 6 6-4 1-5.200 2-6 6-.8-4-2-5-6-6 4-1 5.200-2 6-6Z" stroke="#AE8237"/>
+    </svg>
+    <div>
+      <h1>Esta caja está vacía</h1>
+      <p>La página que buscas no existe o cambió de lugar. Los regalos siguen donde los dejaste.</p>
+      <a id="volver" href="./">Volver a la libreta</a>
+    </div>
+  </main>
+  <script>
+    // En GitHub Pages la libreta puede vivir en "/" o en "/nombre-del-repo/".
+    (function () {
+      var link = document.getElementById('volver');
+      var first = location.pathname.split('/')[1];
+      link.href = '/';
+      if (!first) return;
+      fetch('/' + encodeURIComponent(decodeURIComponent(first)) + '/config.js', { method: 'HEAD' })
+        .then(function (r) { if (r.ok) link.href = '/' + first + '/'; })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>
