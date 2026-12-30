@@ -1,0 +1,94 @@
+/* Mesa de envoltura: papeles, tintas, cintas y medidas. */
+:root {
+  /* Papeles */
+  --paper-base: #F7F1E5;
+  --paper-cream: #FBF8F2;
+  --paper-kraft: #EDE2CF;
+  --paper-card: #FFFDFA;
+  --paper-border: #DCD0BC;
+  --paper-border-strong: #C1B097;
+
+  /* Tintas. --ink-muted solo cumple AA sobre crema o blanco:
+     sobre papel base o kraft se usa --ink-secondary. */
+  --ink-primary: #221F1B;
+  --ink-secondary: #5A5146;
+  --ink-muted: #7C7163;
+
+  /* Envoltura */
+  --wrap-pine: #244A3D;
+  --wrap-pine-deep: #1B392F;
+  --wrap-pine-soft: #E3EBE7;
+  --wrap-wax: #8D2E27;
+  --wrap-wax-deep: #6F211C;
+  --wrap-wax-soft: #F6E6E4;
+  --wrap-brass: #AE8237;
+  --wrap-slate: #385261;
+  --wrap-clay: #AE5E41;
+
+  /* Sombras cálidas */
+  --shadow-paper: 0 1px 2px rgba(42, 31, 22, 0.06), 0 6px 16px -6px rgba(42, 31, 22, 0.08);
+  --shadow-lifted: 0 3px 6px rgba(42, 31, 22, 0.08), 0 14px 28px -10px rgba(42, 31, 22, 0.14);
+  --shadow-seal: 0 2px 5px rgba(85, 22, 18, 0.28), inset 0 1px 1px rgba(255, 235, 230, 0.25);
+  --drop-paper: drop-shadow(0 1px 1px rgba(42, 31, 22, 0.1)) drop-shadow(0 6px 10px rgba(42, 31, 22, 0.08));
+  --drop-lifted: drop-shadow(0 2px 2px rgba(42, 31, 22, 0.1)) drop-shadow(0 13px 18px rgba(42, 31, 22, 0.14));
+
+  /* Tipografía */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.4vw, 2.375rem);
+  --text-3xl: clamp(2.25rem, 1.7rem + 2.6vw, 3.625rem);
+
+  /* Espacio */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Cantos: papel cortado, casi recto */
+  --radius-cut: 2px;
+  --radius-paper: 4px;
+  --radius-sheet: 14px;
+
+  /* Pan de oro */
+  --gold-deep: #966B24;
+  --gold-foil: #C89B41;
+  --gold-shine: #F1D88B;
+  --gold-glint: #FFF5D1;
+  --gold-glow: rgba(200, 155, 65, 0.28);
+
+  /* Papel del mes y de la estación: css/themes.css los ajusta */
+  --month-paper: var(--paper-cream);
+  --month-kraft: var(--paper-kraft);
+  --season-ink: var(--wrap-pine);
+
+  /* Movimiento */
+  --ease-stamp: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-ribbon: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --press: 140ms;
+  --quick: 200ms;
+  --settle: 280ms;
+
+  /* Estructura */
+  --page-max: 72rem;
+  --gutter: clamp(1.125rem, 4vw, 2.5rem);
+  --nav-pad: 8px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tab-bar-row: 3.625rem;
+  /* Alto real de la barra inferior: fila, margen y zona segura del iPhone */
+  --tab-bar-total: calc(var(--tab-bar-row) + var(--nav-pad, 8px) + env(safe-area-inset-bottom, 0px));
+  --header-row: 3.75rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+}

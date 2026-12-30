@@ -1,0 +1,320 @@
+/* Movimiento de la libreta.
+   Tres niveles: ambiente casi quieto, respuestas de 150 a 250 ms y momentos
+   especiales para cumpleaños y acciones importantes. Cada animación termina en
+   el estado de reposo, así que apagarla nunca cambia lo que se ve. */
+
+/* ------------------------- Entrada de una vista ---------------------- */
+.view-enter { animation: view-enter 260ms var(--ease-paper) backwards; }
+@keyframes view-enter { from { opacity: 0; transform: translateY(10px); } }
+
+.view-enter .dates > li { animation: view-enter 260ms var(--ease-paper) backwards; }
+.view-enter .dates > li:nth-child(2) { animation-delay: 40ms; }
+.view-enter .dates > li:nth-child(3) { animation-delay: 78ms; }
+.view-enter .dates > li:nth-child(4) { animation-delay: 114ms; }
+.view-enter .dates > li:nth-child(5) { animation-delay: 148ms; }
+.view-enter .dates > li:nth-child(n + 6) { animation-delay: 180ms; }
+
+/* 1.5 editorial-chapter-num */
+.view-enter .editorial-chapter-num { animation: chapter-in 240ms 60ms var(--ease-paper) backwards; }
+@keyframes chapter-in { from { opacity: 0; transform: translateX(-6px); } }
+
+/* ------------------------------ Pan de oro --------------------------- */
+/* gold-foil-sheen: una lámina que recibe la luz, no un brillo que parpadea */
+@keyframes foil-pass { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+
+.site-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-foil) 30%, var(--gold-shine) 50%, var(--gold-foil) 70%, var(--gold-deep));
+  pointer-events: none;
+}
+
+.btn--primary { overflow: hidden; }
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(241, 216, 139, 0.34) 50%, transparent 58%) 160% 0 / 220% 100% no-repeat;
+  pointer-events: none;
+}
+
+.seal--gold::after {
+  content: '';
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: linear-gradient(115deg, var(--gold-foil) 30%, var(--gold-glint) 50%, var(--gold-foil) 70%) 0 0 / 220% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.view-enter .seal--gold::after { animation: foil-pass 1100ms 260ms ease-in-out backwards; }
+
+.gift--must .gift__priority svg { fill: var(--gold-foil); }
+.gift--must .gift__priority { width: fit-content; padding-bottom: 0.1875rem; background: linear-gradient(105deg, var(--gold-foil) 40%, var(--gold-glint) 50%, var(--gold-foil) 60%) 0 100% / 100% 1.5px no-repeat; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover::before { animation: foil-pass 620ms var(--ease-paper); }
+}
+
+/* Extra 4. gold-thread-border: recorre el filo mientras la tarjeta se ve */
+@property --thread { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.gift--must .gift__card::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 1.5px;
+  background: conic-gradient(from var(--thread), transparent 0 72%, var(--gold-foil) 84%, var(--gold-glint) 92%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.gift--must.gift--polaroid .gift__card::before { top: 0.75rem; }
+.gift--must.gift--tag .gift__card::before { top: 2.5rem; clip-path: polygon(2.25rem 0, calc(100% - 2.25rem) 0, 100% 2.25rem, 100% 100%, 0 100%, 0 2.25rem); }
+.gift--must.gift--note .gift__card::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%); }
+.gift--must.is-visible .gift__card::before { animation: thread 4.2s linear 2; }
+@keyframes thread {
+  0% { --thread: 0deg; opacity: 0; }
+  8%, 92% { opacity: 1; }
+  100% { --thread: 360deg; opacity: 0; }
+}
+
+/* ------------------------- Tarjetas de regalo ------------------------ */
+/* Reflejo satinado que cruza el papel */
+.gift:is(.gift--polaroid, .gift--tag, .gift--receipt) .gift__sheet {
+  background-image: linear-gradient(105deg, transparent 40%, rgba(255, 245, 209, 0.75) 50%, transparent 60%);
+  background-size: 240% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gift:is(.gift--polaroid, .gift--tag, .gift--receipt):hover .gift__sheet { background-position: -40% 0; transition: background-position 640ms var(--ease-paper), box-shadow var(--settle) var(--ease-paper); }
+}
+
+/* Extra 2. tilt-foil-parallax: la inclinación la pone js/motion.js */
+[data-tilt] { transition: transform var(--settle) var(--ease-paper); }
+[data-tilt][data-tilting] { transition-duration: 90ms; }
+.tilt { display: inline-grid; flex: none; }
+.gift--polaroid .gift__card::after {
+  content: '';
+  position: absolute;
+  inset: 0.75rem 0 0;
+  background: radial-gradient(9rem 14rem at var(--glint-x, 50%) 30%, rgba(255, 245, 209, 0.42), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--quick) ease;
+}
+[data-tilting] .gift__card::after { opacity: 1; }
+
+/* Extra 13. tag-pendulum-sway: vive en la capa de en medio */
+.gift--tag .gift__sway { transform-origin: 50% 8px; }
+.gifts:not(.gifts--still) > .gift--tag .gift__sway { animation: pendulum 1100ms calc(var(--delay, 0ms) + 120ms) ease-out; }
+@media (hover: hover) and (pointer: fine) { .gift--tag:hover .gift__sway { animation: pendulum-hover 1100ms ease-out; } }
+@keyframes pendulum { 0% { transform: rotate(0); } 25% { transform: rotate(1.8deg); } 50% { transform: rotate(-1.2deg); } 75% { transform: rotate(0.5deg); } 100% { transform: rotate(0); } }
+@keyframes pendulum-hover { 0% { transform: rotate(0); } 25% { transform: rotate(1.8deg); } 50% { transform: rotate(-1.2deg); } 75% { transform: rotate(0.5deg); } 100% { transform: rotate(0); } }
+
+/* Extra 8. washi-tape-press. `translate` y `scale` no pisan la rotación de la cinta */
+.gift--fresh .gift__tape { animation: tape-press 420ms 260ms var(--ease-stamp) backwards; }
+.gift--polaroid .gift__tape { transition: scale var(--press) var(--ease-paper); }
+.gift--polaroid:active .gift__tape { scale: 0.96 0.9; }
+@keyframes tape-press { from { opacity: 0; translate: 0 -10px; scale: 1.12; } }
+
+/* Extra 9. dog-ear-curl */
+.gift--note .gift__sheet::after { transform-origin: 100% 100%; transition: transform var(--quick) var(--ease-paper); }
+.gift--note:focus-within .gift__sheet::after { transform: scale(1.3); }
+@media (hover: hover) and (pointer: fine) { .gift--note:hover .gift__sheet::after { transform: scale(1.3); } }
+
+/* Salidas: la compra se dobla, lo deshecho sube */
+[data-leaving='fold'] { animation: fold-away 320ms var(--ease-paper) forwards; transform-origin: 50% 0; pointer-events: none; }
+[data-leaving='up'] { animation: rise-away 320ms var(--ease-paper) forwards; pointer-events: none; }
+@keyframes fold-away { 45% { opacity: 0.9; } to { opacity: 0; transform: perspective(900px) rotateX(-62deg) scale(0.94); } }
+@keyframes rise-away { to { opacity: 0; transform: translateY(-28px); } }
+
+/* ----------------------------- Materialidad -------------------------- */
+/* 1.1 paper-deboss: la hoja se hunde un poco, como impresión tipográfica */
+.btn--line, .choice button, .todo__row, .dates__row, .pref, .setting, .news__row, .idea, .gift__sheet { transition: box-shadow var(--quick) ease, background-color var(--quick) ease, border-color var(--quick) ease, transform var(--press) var(--ease-paper); }
+.pref:focus-within, .btn--line:focus-visible, .choice button:focus-visible, .todo__row:focus-visible { box-shadow: inset 0 1px 4px rgba(42, 31, 22, 0.2); }
+.gift:not(.gift--polaroid):focus-within .gift__sheet { box-shadow: inset 0 1px 6px rgba(42, 31, 22, 0.14); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--line:hover, .choice button:hover, .pref:hover { box-shadow: inset 0 1px 4px rgba(42, 31, 22, 0.2); }
+  .btn--line:hover { transform: translateY(0.5px); }
+  .gift:not(.gift--polaroid):hover .gift__sheet { box-shadow: inset 0 1px 6px rgba(42, 31, 22, 0.14); }
+}
+
+/* 1.3 page-corner-layer: la hoja anterior se retira hacia la esquina */
+.page-turn { position: relative; }
+.page-turn::before, .page-turn::after { content: ''; position: absolute; inset: 0; z-index: 3; max-height: 100vh; pointer-events: none; }
+.page-turn::before { background: var(--month-kraft); animation: page-corner 380ms var(--ease-paper) forwards; }
+.page-turn::after { background: var(--month-paper); animation: page-corner 320ms var(--ease-paper) forwards; }
+@keyframes page-corner {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+  to { clip-path: polygon(100% 0, 100% 0, 100% 0, 100% 0); opacity: 0.6; transform: translate(6px, -6px); }
+}
+
+/* 1.4 brass-fastener */
+.brass-fastener { transition: transform var(--settle) var(--ease-stamp); }
+summary[aria-expanded='true'] .brass-fastener { transform: rotate(15deg); }
+
+/* 1.6 pine-ribbon-mark: vertical, para no confundirse con el separador de pestañas */
+.choice button::before, .dates__row::before, .pref::before, .last-visit::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 4px;
+  background: var(--wrap-pine);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 3px), 0 100%);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform var(--quick) var(--ease-ribbon), opacity var(--quick) ease;
+}
+.dates__row::before { left: -0.75rem; }
+.last-visit { position: relative; padding-left: 0.875rem; }
+.choice button[aria-pressed='true']::before, .pref:has(:checked)::before, .dates__row:focus-visible::before, .dates__row:active::before, .last-visit::before { opacity: 1; transform: scaleY(1); }
+.pref:has(:checked) { padding-left: 0.875rem; }
+@media (hover: hover) and (pointer: fine) { .dates__row:hover::before { opacity: 1; transform: scaleY(1); } }
+
+/* 1.7 mount-board-depth: al ampliar, la foto se despega de su cartulina */
+.lightbox__photo { box-shadow: 0 18px 40px -12px rgba(20, 12, 6, 0.6); }
+.lightbox[open] .lightbox__photo { animation: lift-off 300ms var(--ease-paper) backwards; }
+.lightbox[open] .lightbox__board { animation: board-stay 300ms var(--ease-paper) backwards; }
+@keyframes lift-off { from { transform: translate(6px, 6px) scale(0.96); } }
+@keyframes board-stay { from { transform: translate(-6px, -6px) scale(0.96); } }
+
+/* 1.8 margin-pencil */
+.field:has(> [data-pencil]) { position: relative; }
+.margin-pencil { position: absolute; top: 0; right: 0.375rem; width: 1.25rem; height: 1.25rem; color: var(--gold-deep); pointer-events: none; transition: transform var(--quick) var(--ease-paper), opacity var(--quick) ease; }
+.margin-pencil[data-leaving] { opacity: 0; }
+@starting-style { .margin-pencil { opacity: 0; } }
+textarea[data-pencil] { padding-right: 2rem; }
+
+/* ------------------------------ Navegación --------------------------- */
+.bell .icon { transform-origin: 50% 15%; }
+.bell--ring .icon { animation: bell-swing 700ms 500ms ease-in-out 2; }
+@keyframes bell-swing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(13deg); } 75% { transform: rotate(-11deg); } }
+.bell__count { animation: count-pulse 900ms 300ms ease-out; }
+@keyframes count-pulse { 0% { box-shadow: 0 0 0 0 var(--gold-foil); } 100% { box-shadow: 0 0 0 9px rgba(200, 155, 65, 0); } }
+
+/* Extra 15. scroll-gold-progress */
+.scroll-gold-progress { position: absolute; z-index: 1; left: 0; right: 0; bottom: -2px; height: 2px; background: linear-gradient(90deg, var(--gold-deep), var(--gold-foil) 60%, var(--gold-shine)); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+/* Extra 10. gold-ink-ripple */
+.ripple { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.ripple__drop { position: absolute; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(200, 155, 65, 0.42), rgba(241, 216, 139, 0.2) 60%, transparent 70%); translate: -50% -50%; animation: ink-drop 520ms ease-out forwards; }
+@keyframes ink-drop { from { opacity: 1; transform: scale(0.1); } to { opacity: 0; transform: scale(1); } }
+
+/* Barras de cercanía */
+.dates__near { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--wrap-brass); opacity: 0.55; transform: scaleX(var(--near, 0)); transform-origin: 0 50%; }
+.dates__row--soon .dates__near { opacity: 1; background: linear-gradient(90deg, var(--wrap-wax) 72%, var(--gold-foil) 90%, var(--gold-shine)); }
+.view-enter .dates__near { animation: near-fill 620ms 120ms var(--ease-paper) backwards; }
+@keyframes near-fill { from { transform: scaleX(0); } }
+.view-enter .fund__done { animation: near-fill 620ms var(--ease-paper) backwards; }
+
+/* --------------------------- Texto y números ------------------------- */
+/* Extra 5. odometer-countdown */
+.odometer { display: inline-flex; line-height: 1; }
+.odometer__slot { display: block; height: 1em; overflow: hidden; }
+.odometer__reel, .odometer__reel span { display: block; line-height: 1; }
+
+/* Extra 6. handwriting-reveal */
+.view-enter .hand { animation: handwriting 620ms 140ms var(--ease-paper) backwards; }
+@keyframes handwriting { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+
+/* Extra 7. almanac-flip-highlight */
+.almanac__month { animation: month-flip 300ms var(--delay, 0ms) var(--ease-paper) backwards; transform-origin: 50% 0; }
+@keyframes month-flip { from { opacity: 0; transform: perspective(700px) rotateX(8deg); } }
+.almanac__dot { animation: dot-pulse 900ms calc(var(--delay, 0ms) + 260ms) ease-out; }
+@keyframes dot-pulse { from { box-shadow: 0 0 0 0 rgba(141, 46, 39, 0.5); } to { box-shadow: 0 0 0 8px rgba(141, 46, 39, 0); } }
+
+/* ------------------------------ Aperturas ---------------------------- */
+/* Extra 3. ribbon-unwrap */
+.unwrap { position: fixed; inset: 0; z-index: 70; overflow: hidden; pointer-events: none; }
+.unwrap__band { position: absolute; top: 42%; width: 51%; height: 2.25rem; animation: band-left 620ms 320ms var(--ease-ribbon) forwards; }
+.unwrap__band--left { left: 0; }
+.unwrap__band--right { right: 0; animation-name: band-right; }
+.unwrap__bow { position: absolute; top: calc(42% - 1.75rem); left: 50%; width: 7rem; margin-left: -3.5rem; color: var(--wrap-wax); stroke-width: 2.4; animation: bow-loosen 420ms 200ms var(--ease-ribbon) forwards; }
+@keyframes band-left { to { transform: translateX(-102%); } }
+@keyframes band-right { to { transform: translateX(102%); } }
+@keyframes bow-loosen { to { opacity: 0; transform: scale(1.2) translateY(10px); } }
+
+/* Moño que se asienta y su destello */
+.view-enter .ornament--bow { animation: bow-settle 520ms 120ms var(--ease-stamp) backwards; }
+@keyframes bow-settle { from { opacity: 0; transform: translateY(-6px) scale(0.94); } }
+.bow-glint { position: relative; display: inline-block; }
+.bow-glint__star { position: absolute; top: -0.25rem; right: -0.375rem; width: 1.125rem; height: 1.125rem; color: var(--gold-shine); }
+.view-enter .bow-glint__star { animation: glint 1200ms 500ms ease-in-out backwards; }
+@keyframes glint { 0% { opacity: 0; transform: scale(0.4) rotate(-30deg); } 55% { opacity: 1; transform: scale(1.35) rotate(8deg); } }
+
+/* Paneles plegables: se abren con su propio alto donde el navegador lo permite */
+@supports (interpolate-size: allow-keywords) {
+  .fold, .tastes { interpolate-size: allow-keywords; }
+  :is(.fold, .tastes)::details-content { block-size: 0; overflow: clip; transition: block-size 260ms var(--ease-paper), content-visibility 260ms allow-discrete; }
+  :is(.fold, .tastes)[open]::details-content { block-size: auto; }
+}
+
+/* Extra 14. envelope-letter-unfold */
+.unfolding .whispers__letter, .envelope__letter:not([hidden]) { animation: letter-unfold 460ms var(--ease-paper) backwards; transform-origin: 50% 0; }
+.unfolding .whispers__envelope { animation: bow-settle 420ms var(--ease-paper) backwards; }
+@keyframes letter-unfold { from { opacity: 0.3; transform: translateY(-14px); clip-path: inset(0 0 70% 0); } to { clip-path: inset(0 -5% -5% -5%); } }
+.view-enter .whisper--new { animation: new-note 1600ms 600ms ease-out backwards; }
+@keyframes new-note { from { background-color: rgba(241, 216, 139, 0.45); } to { background-color: transparent; } }
+
+/* Extra 12. photo-develop-reveal */
+.photo-develop { position: relative; display: inline-block; justify-self: start; max-width: 100%; overflow: hidden; }
+.photo-develop .photo-preview { display: block; animation: develop 900ms ease-out backwards; }
+.photo-develop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(241, 216, 139, 0.6) 50%, transparent 60%) 160% 0 / 220% 100% no-repeat; animation: foil-pass 800ms 350ms ease-in-out; pointer-events: none; }
+@keyframes develop { from { filter: sepia(0.9) contrast(0.6) brightness(1.3); opacity: 0.4; } }
+
+/* ----------------------------- Respuestas ---------------------------- */
+.toast__time { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--gold-foil), var(--gold-shine)); transform-origin: 0 50%; animation: toast-time var(--toast-time, 3200ms) linear forwards; }
+@keyframes toast-time { to { transform: scaleX(0); } }
+
+/* Palomita que se traza */
+.toast--ok > .icon path, .stamp .icon path { stroke-dasharray: 30; animation: draw-check 320ms 160ms var(--ease-paper) backwards; }
+@keyframes draw-check { from { stroke-dashoffset: 30; } }
+
+.stamp__spot { position: relative; display: grid; place-items: center; }
+.stamp__ring { position: absolute; width: 9rem; height: 9rem; border: 2px solid var(--gold-foil); border-radius: 50%; opacity: 0; animation: stamp-ring 700ms 240ms ease-out; }
+@keyframes stamp-ring { from { opacity: 0.9; transform: scale(0.8); } to { opacity: 0; transform: scale(1.7); } }
+
+.skeleton span { background: linear-gradient(100deg, #EDE2CF 35%, #F6ECD2 50%, #EDE2CF 65%); }
+
+.gold-dust { position: fixed; z-index: 60; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: radial-gradient(circle, var(--gold-glint), var(--gold-foil) 60%, transparent); pointer-events: none; }
+
+/* --------------------------- Caja de la 404 -------------------------- */
+.lost-box { animation: lost-float 5s ease-in-out infinite alternate; }
+.lost-star { transform-box: fill-box; transform-origin: 50% 50%; animation: lost-star 7s ease-in-out infinite; }
+@keyframes lost-float { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
+@keyframes lost-star { 0%, 70%, 100% { opacity: 0.55; transform: scale(0.8); } 84% { opacity: 1; transform: scale(1.3) rotate(20deg); } }
+
+/* ---------------------------- Menos movimiento ----------------------- */
+/* Quien apaga las animaciones conserva cambios de color, estados y mensajes. */
+.no-motion *, .no-motion *::before, .no-motion *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}
+.no-motion .sheet, .no-motion .sheet[open] { transform: none; }
+.no-motion .gift--polaroid .gift__card { transform: rotate(var(--tilt, -0.6deg)); }
+.no-motion .gift:not(.gift--polaroid) .gift__card { transform: none; }
+.no-motion .scroll-gold-progress { display: none; }
+
+/* El modo mayor deja solo las respuestas y quita el ambiente */
+.senior-mode :is(.gift__sway, .gift__card::before, .bow-glint__star, .almanac__month, .bell .icon, .hand) { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lost-box, .lost-star { animation: none; }
+  .scroll-gold-progress { display: none; }
+}

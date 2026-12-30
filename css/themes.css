@@ -1,0 +1,99 @@
+/* Lo que cambia con el calendario, la hora y la persona que mira. */
+
+/* ------------------------------ Estaciones --------------------------- */
+.season-spring { --season-ink: #7A5548; }
+.season-summer { --season-ink: #3D6B4F; }
+.season-autumn { --season-ink: #9A4F33; }
+.season-winter { --season-ink: #244A3D; }
+
+.season-mark { width: 4.25rem; height: auto; color: var(--season-ink); opacity: 0.62; pointer-events: none; }
+.leaf .season-mark { position: absolute; right: 0.625rem; bottom: 0.5rem; width: 3.5rem; opacity: 0.4; }
+.empty > .season-mark { width: 3.25rem; }
+:is(.list-head, .view-head) ~ .empty > .season-mark { display: none; }
+
+/* ------------------------- Papel de cada mes ------------------------- */
+.month-1 { --month-paper: #FBF9F1; --month-kraft: #EDE4D1; }
+.month-2 { --month-paper: #FCF7F3; --month-kraft: #EFE0D2; }
+.month-3 { --month-paper: #FAF9F0; --month-kraft: #EBE3CD; }
+.month-4 { --month-paper: #F7F9EF; --month-kraft: #E7E4CC; }
+.month-5 { --month-paper: #F9F9EE; --month-kraft: #EAE4C9; }
+.month-6 { --month-paper: #FCF9EE; --month-kraft: #EFE4C8; }
+.month-7 { --month-paper: #FCFAF4; --month-kraft: #EFE6D4; }
+.month-8 { --month-paper: #FBF8EE; --month-kraft: #EEE2C9; }
+.month-9 { --month-paper: #FBF7EC; --month-kraft: #EDDFC5; }
+.month-10 { --month-paper: #FCF6EA; --month-kraft: #EFDDC4; }
+.month-11 { --month-paper: #FAF6EE; --month-kraft: #EADDCB; }
+.month-12 { --month-paper: #FBF8F0; --month-kraft: #EDE1C6; }
+
+/* ------------------ Luz de ventana, solo en Inicio ------------------- */
+.home { position: relative; isolation: isolate; }
+.window-shade { position: absolute; z-index: -1; top: -1rem; right: 0; width: min(34rem, 100%); height: auto; color: #2A1F16; opacity: 0.045; pointer-events: none; display: none; }
+.window-shade--night { color: var(--wrap-slate); opacity: 0.07; }
+.light-day .window-shade--day, .light-night .window-shade--night { display: block; }
+
+/* -------------------- El día del cumpleaños -------------------------- */
+.edition-mark { width: 10rem; height: auto; color: var(--gold-deep); }
+.invite--edition .invite__paper, .own-birthday--edition, .list-head--edition { border: 3px double var(--gold-foil); }
+.invite--edition .invite__paper { outline: 0; }
+.own-birthday--edition { grid-template-columns: 1fr; padding: 1.5rem 1.25rem; background: var(--paper-card); }
+.own-birthday--edition > svg.ornament { width: 10rem; }
+.list-head--edition { padding: 1.25rem 1.125rem; background: var(--paper-card); }
+.edition-line { margin-top: 0.5rem; font-family: var(--font-display); font-size: 1.125rem; line-height: 1.35; color: var(--wrap-wax); }
+
+/* ------------------------ Modo familiar mayor ------------------------ */
+.senior-mode {
+  font-size: 118.75%;
+  --ink-primary: #14110E;
+  --ink-secondary: #3A332B;
+  --ink-muted: #4A4239;
+  --paper-border: #B8A78C;
+  --paper-border-strong: #8A7857;
+  --wrap-slate: #24404F;
+}
+
+.senior-mode :is(.btn, .btn--quiet, .icon-btn, .choice button, .tabs [role='tab'], .back-link, .last-visit, .check, .pin__toggle, .almanac__month li a, .section__head > a, .prep h3 a, .lightbox__close, .field__input, .brand) { min-height: 50px; }
+.senior-mode :is(.icon-btn, .pin__toggle) { min-width: 50px; }
+.senior-mode .btn--quiet { font-size: 1rem; font-weight: 700; }
+.senior-mode .btn--quiet .btn__label { border-bottom-width: 2px; }
+.senior-mode .check input { width: 1.75rem; height: 1.75rem; }
+.senior-mode .check { grid-template-columns: 1.75rem 1fr; }
+
+/* El nombre de cada ícono queda a la vista */
+.senior-mode .icon-btn[data-label] { display: inline-flex; align-items: center; gap: 0.375rem; width: auto; padding: 0 0.625rem; }
+.senior-mode .icon-btn[data-label]::after { content: attr(data-label); font-size: 0.9375rem; font-weight: 600; }
+.senior-mode .bell { gap: 0.875rem; }
+.senior-mode .bell__count { right: auto; left: 1.375rem; }
+.senior-mode .brand { font-size: 1.0625rem; }
+.senior-mode .brand span { white-space: normal; }
+
+/* Menos adorno y menos texto de apoyo. Ninguna función se esconde. */
+.senior-mode :is(.season-mark, .window-shade, .editorial-chapter-num, .tip, .fold__title small, .gift__board, .dates__near) { display: none; }
+.senior-mode .hand { font-family: var(--font-body); font-size: 1rem; }
+.senior-mode body { background-image: none; }
+.senior-mode .gift--polaroid .gift__card { transform: none; }
+
+/* La barra de abajo conserva sus cinco nombres en una línea */
+.senior-mode .tab-bar a { font-size: 13.5px; font-weight: 600; min-height: max(var(--tab-bar-row), 52px); }
+
+@media (min-width: 60rem) {
+  .senior-mode .top-nav { gap: 1.125rem; }
+  .senior-mode .top-nav a { font-weight: 600; min-height: 3.75rem; }
+}
+
+/* -------------------------- Agenda impresa --------------------------- */
+.agenda-print { display: none; }
+
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; font-size: 11pt; }
+  body:has(.agenda-print) > :not(.agenda-print) { display: none !important; }
+  .agenda-print { display: block; color: #221F1B; }
+  .agenda-print header { padding-bottom: 4mm; margin-bottom: 5mm; border-bottom: 3px double #AE8237; }
+  .agenda-print h1 { font-size: 24pt; }
+  .agenda-print__months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm 8mm; }
+  .agenda-print__months section { break-inside: avoid; }
+  .agenda-print h2 { display: flex; align-items: center; gap: 2mm; padding-bottom: 1mm; border-bottom: 1px solid #C1B097; font-size: 13pt; }
+  .agenda-print .month-seal { width: 5mm; height: 5mm; }
+  .agenda-print li { display: grid; grid-template-columns: 8mm 1fr; padding: 1mm 0; }
+  .agenda-print p { font-size: 9pt; color: #5A5146; }
+}
